@@ -387,6 +387,7 @@ class Weapons:
     B_8V20A_OFP2 = {"clsid": "B_8V20A_OFP2", "name": "B-8V20A - 20 x UnGd Rkts, 80 mm S-8OFP2 MPP", "weight": 467}
     B_8V20A_OM = {"clsid": "B_8V20A_OM", "name": "B-8V20A - 20 x UnGd Rkts, 80 mm S-8OM IL", "weight": 364}
     B_8V20A___20_x_UnGd_Rkts__80_mm_S_8KOM_HEAT_Frag = {"clsid": "{6A4B9E69-64FE-439a-9163-3A87FB6A4D81}", "name": "B-8V20A - 20 x UnGd Rkts, 80 mm S-8KOM HEAT/Frag", "weight": 348}
+    CATM_7F_3 = {"clsid": "{F14-CATM7F3}", "name": "CATM-7F-3", "weight": 231}
     CATM_9M = {"clsid": "CATM-9M", "name": "Captive AIM-9M for ACM", "weight": 85.73}
     Cargo_Bay_M4 = {"clsid": "{C130-Cargo-Bay-M4}", "name": "Cargo-Bay-M4", "weight": 1}
     CBLS_200 = {"clsid": "CBLS-200", "name": "4*BDU-33 - AF/B37K Rack with 4*25lb Practice Bomb LD", "weight": 84.4}
@@ -786,7 +787,7 @@ class Weapons:
     LAU3_WP156 = {"clsid": "LAU3_WP156", "name": "LAU-3 - 19 x UnGd Rkts, 70 mm Hydra 70 M156 SM", "weight": 234.62}
     LAU3_WP1B = {"clsid": "LAU3_WP1B", "name": "LAU-3 - 19 x UnGd Rkts, 70 mm Hydra 70 WTU-1/B TP", "weight": 231.2}
     LAU3_WP61 = {"clsid": "LAU3_WP61", "name": "LAU-3 - 19 x UnGd Rkts, 70 mm Hydra 70 Mk 61 TP", "weight": 207.07}
-    LAU_105 = {"clsid": "LAU-105", "name": "LAU-105", "weight": 18}
+    LAU_105 = {"clsid": "LAU-105", "name": "DRA - 2 x LAU-105", "weight": 74}
     LAU_105_1_AIM_9L_L = {"clsid": "LAU-105_1*AIM-9L_L", "name": "LAU-105 - 1 x AIM-9L Sidewinder IR AAM", "weight": 159.73}
     LAU_105_1_AIM_9L_R = {"clsid": "LAU-105_1*AIM-9L_R", "name": "LAU-105 - 1 x AIM-9L Sidewinder IR AAM", "weight": 159.73}
     LAU_105_1_AIM_9M_L = {"clsid": "LAU-105_1*AIM-9M_L", "name": "LAU-105 - 1 x AIM-9M Sidewinder IR AAM", "weight": 159.73}
@@ -2534,6 +2535,7 @@ weapon_ids = {
     "B_8V20A_OFP2": Weapons.B_8V20A_OFP2,
     "B_8V20A_OM": Weapons.B_8V20A_OM,
     "{6A4B9E69-64FE-439a-9163-3A87FB6A4D81}": Weapons.B_8V20A___20_x_UnGd_Rkts__80_mm_S_8KOM_HEAT_Frag,
+    "{F14-CATM7F3}": Weapons.CATM_7F_3,
     "CATM-9M": Weapons.CATM_9M,
     "{C130-Cargo-Bay-M4}": Weapons.Cargo_Bay_M4,
     "CBLS-200": Weapons.CBLS_200,

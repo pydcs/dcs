@@ -202,7 +202,7 @@ class Essex(unittype.ShipType):
     plane_num = 90
     helicopter_num = 1
     parking = 32
-    detection_range = 25000
+    detection_range = 50000
     threat_range = 15000
     air_weapon_dist = 15000
 

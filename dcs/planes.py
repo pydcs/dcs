@@ -8561,6 +8561,7 @@ class A6E(PlaneType):
     charge_total = 60
     chaff_charge_size = 1
     flare_charge_size = 1
+    tacan = True
     radio_frequency = 305
 
     panel_radio = {
@@ -8635,6 +8636,8 @@ class A6E(PlaneType):
     }
 
     property_defaults: Dict[str, Any] = {
+        "SecondOxygenConverter": False,
+        "ALE39Jammers": 0,
         "Quality": 100,
         "Wear": 0,
         "UseReferenceAircraft": False,
@@ -8644,6 +8647,21 @@ class A6E(PlaneType):
     }
 
     class Properties:
+
+        class SecondOxygenConverter:
+            id = "SecondOxygenConverter"
+
+        class ALE39Jammers:
+            id = "ALE39Jammers"
+
+            class Values:
+                x_0 = 0
+                x_10 = 10
+                x_20 = 20
+                x_30 = 30
+                x_40 = 40
+                x_50 = 50
+                x_60 = 60
 
         class Quality:
             id = "Quality"
@@ -8664,6 +8682,29 @@ class A6E(PlaneType):
             id = "IsEfbAllowed"
 
     properties = {
+        "SecondOxygenConverter": UnitPropertyDescription(
+            identifier="SecondOxygenConverter",
+            control="checkbox",
+            label="Second 10-litre oxygen converter",
+            player_only=True,
+            default=False,
+        ),
+        "ALE39Jammers": UnitPropertyDescription(
+            identifier="ALE39Jammers",
+            control="comboList",
+            label="ALE-39 jammer cartridges (replace flares, then chaff)",
+            player_only=True,
+            default=0,
+            values={
+                0: "0",
+                10: "10",
+                20: "20",
+                30: "30",
+                40: "40",
+                50: "50",
+                60: "60",
+            },
+        ),
         "Quality": UnitPropertyDescription(
             identifier="Quality",
             control="spinbox",
@@ -9013,6 +9054,7 @@ class A6E(PlaneType):
         LAU_117_AGM_65F = (2, Weapons.LAU_117_AGM_65F)
         AGM_84E_Harpoon_SLAM__Stand_Off_Land_Attack_Missile__ = (2, Weapons.AGM_84E_Harpoon_SLAM__Stand_Off_Land_Attack_Missile__)
         AGM_62_Walleye_I___Guided_Weapon_Mk_1__TV_Guided_ = (2, Weapons.AGM_62_Walleye_I___Guided_Weapon_Mk_1__TV_Guided_)
+        AGM_62_Walleye_II___Guided_Weapon_Mk_5__TV_Guided_ = (2, Weapons.AGM_62_Walleye_II___Guided_Weapon_Mk_5__TV_Guided_)
         _2x_ADM_141A_TALD__MER_ = (2, Weapons._2x_ADM_141A_TALD__MER_)
 
     class Pylon3:
@@ -9099,6 +9141,7 @@ class A6E(PlaneType):
 #ERRR 
 #ERRR 
 #ERRR 
+        AWW_13_DATALINK_POD = (3, Weapons.AWW_13_DATALINK_POD)
 
     class Pylon4:
         Empty_TER = (4, Weapons.Empty_TER)
@@ -9244,6 +9287,7 @@ class A6E(PlaneType):
         LAU_117_AGM_65F = (4, Weapons.LAU_117_AGM_65F)
         AGM_84E_Harpoon_SLAM__Stand_Off_Land_Attack_Missile__ = (4, Weapons.AGM_84E_Harpoon_SLAM__Stand_Off_Land_Attack_Missile__)
         AGM_62_Walleye_I___Guided_Weapon_Mk_1__TV_Guided_ = (4, Weapons.AGM_62_Walleye_I___Guided_Weapon_Mk_1__TV_Guided_)
+        AGM_62_Walleye_II___Guided_Weapon_Mk_5__TV_Guided_ = (4, Weapons.AGM_62_Walleye_II___Guided_Weapon_Mk_5__TV_Guided_)
         _2x_ADM_141A_TALD__MER_ = (4, Weapons._2x_ADM_141A_TALD__MER_)
 
     class Pylon5:
@@ -10815,7 +10859,7 @@ class C_130J_30(PlaneType):
     flyable = True
     height = 11.84
     width = 40.41
-    length = 44.36
+    length = 35
     fuel_max = 19692
     max_speed = 630
     chaff = 220
@@ -16333,6 +16377,7 @@ class F_14B(PlaneType):
         AIM_7E_ = (4, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (4, Weapons.AIM_7P_)
+        CATM_7F_3 = (4, Weapons.CATM_7F_3)
         Mk_82 = (4, Weapons.Mk_82)
         Expanded_Chaff_Adapter = (4, Weapons.Expanded_Chaff_Adapter)
         Mk_82AIR = (4, Weapons.Mk_82AIR)
@@ -16452,6 +16497,7 @@ class F_14B(PlaneType):
         AIM_7E_ = (7, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (7, Weapons.AIM_7P_)
+        CATM_7F_3 = (7, Weapons.CATM_7F_3)
         Mk_82 = (7, Weapons.Mk_82)
         ALQ_167__non_functional_ = (7, Weapons.ALQ_167__non_functional_)
         Mk_82AIR = (7, Weapons.Mk_82AIR)
@@ -17251,6 +17297,7 @@ class F_14A_135_GR_Early(PlaneType):
         AIM_7E_ = (4, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (4, Weapons.AIM_7P_)
+        CATM_7F_3 = (4, Weapons.CATM_7F_3)
         Mk_82 = (4, Weapons.Mk_82)
         Expanded_Chaff_Adapter = (4, Weapons.Expanded_Chaff_Adapter)
         Mk_82AIR = (4, Weapons.Mk_82AIR)
@@ -17370,6 +17417,7 @@ class F_14A_135_GR_Early(PlaneType):
         AIM_7E_ = (7, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (7, Weapons.AIM_7P_)
+        CATM_7F_3 = (7, Weapons.CATM_7F_3)
         Mk_82 = (7, Weapons.Mk_82)
         ALQ_167__non_functional_ = (7, Weapons.ALQ_167__non_functional_)
         Mk_82AIR = (7, Weapons.Mk_82AIR)
@@ -17763,6 +17811,7 @@ class F_14A_135_GR(PlaneType):
         AIM_7E_ = (4, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (4, Weapons.AIM_7P_)
+        CATM_7F_3 = (4, Weapons.CATM_7F_3)
         Mk_82 = (4, Weapons.Mk_82)
         Expanded_Chaff_Adapter = (4, Weapons.Expanded_Chaff_Adapter)
         Mk_82AIR = (4, Weapons.Mk_82AIR)
@@ -17882,6 +17931,7 @@ class F_14A_135_GR(PlaneType):
         AIM_7E_ = (7, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (7, Weapons.AIM_7P_)
+        CATM_7F_3 = (7, Weapons.CATM_7F_3)
         Mk_82 = (7, Weapons.Mk_82)
         ALQ_167__non_functional_ = (7, Weapons.ALQ_167__non_functional_)
         Mk_82AIR = (7, Weapons.Mk_82AIR)
@@ -18249,6 +18299,7 @@ class F_14BU(PlaneType):
         AIM_7E_ = (4, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (4, Weapons.AIM_7P_)
+        CATM_7F_3 = (4, Weapons.CATM_7F_3)
         Mk_82 = (4, Weapons.Mk_82)
         Expanded_Chaff_Adapter = (4, Weapons.Expanded_Chaff_Adapter)
         Mk_82AIR = (4, Weapons.Mk_82AIR)
@@ -18379,6 +18430,7 @@ class F_14BU(PlaneType):
         AIM_7E_ = (7, Weapons.AIM_7E_)
 #ERRR <CLEAN>
         AIM_7P_ = (7, Weapons.AIM_7P_)
+        CATM_7F_3 = (7, Weapons.CATM_7F_3)
         Mk_82 = (7, Weapons.Mk_82)
         ALQ_167__non_functional_ = (7, Weapons.ALQ_167__non_functional_)
         Mk_82AIR = (7, Weapons.Mk_82AIR)
@@ -18502,9 +18554,15 @@ class F4U_1D(PlaneType):
                 5: 124
             },
         },
+        3: {
+            "channels": {
+                1: 124
+            },
+        },
     }
 
     property_defaults: Dict[str, Any] = {
+        "F4U_GroundStartWingsUnfolded": False,
         "F4U_CustomGunsFiringPattern": False,
         "F4U_GunsConvergence_Inner": 2,
         "F4U_GunsConvergence_Mid": 2,
@@ -18512,6 +18570,9 @@ class F4U_1D(PlaneType):
     }
 
     class Properties:
+
+        class F4U_GroundStartWingsUnfolded:
+            id = "F4U_GroundStartWingsUnfolded"
 
         class F4U_CustomGunsFiringPattern:
             id = "F4U_CustomGunsFiringPattern"
@@ -18550,6 +18611,12 @@ class F4U_1D(PlaneType):
                 x_800 = 5
 
     properties = {
+        "F4U_GroundStartWingsUnfolded": UnitPropertyDescription(
+            identifier="F4U_GroundStartWingsUnfolded",
+            control="checkbox",
+            label="Ground start with wings unfolded",
+            default=False,
+        ),
         "F4U_CustomGunsFiringPattern": UnitPropertyDescription(
             identifier="F4U_CustomGunsFiringPattern",
             control="checkbox",
@@ -18697,20 +18764,29 @@ class F4U_1D_CW(PlaneType):
                 5: 124
             },
         },
+        3: {
+            "channels": {
+                1: 124
+            },
+        },
     }
 
     property_defaults: Dict[str, Any] = {
+        "F4U_GroundStartWingsUnfolded": False,
         "F4U_CustomGunsFiringPattern": False,
         "F4U_GunsConvergence_Inner": 2,
         "F4U_GunsConvergence_Mid": 2,
         "F4U_GunsConvergence_Outer": 2,
         "F4U_CW_number": True,
-        "F4U_CW_number_1": 5,
-        "F4U_CW_number_2": 2,
-        "F4U_CW_number_3": 2,
+        "F4U_CW_number_1": 7,
+        "F4U_CW_number_2": 8,
+        "F4U_CW_number_3": 7,
     }
 
     class Properties:
+
+        class F4U_GroundStartWingsUnfolded:
+            id = "F4U_GroundStartWingsUnfolded"
 
         class F4U_CustomGunsFiringPattern:
             id = "F4U_CustomGunsFiringPattern"
@@ -18797,6 +18873,12 @@ class F4U_1D_CW(PlaneType):
                 x_9 = 9
 
     properties = {
+        "F4U_GroundStartWingsUnfolded": UnitPropertyDescription(
+            identifier="F4U_GroundStartWingsUnfolded",
+            control="checkbox",
+            label="Ground start with wings unfolded",
+            default=False,
+        ),
         "F4U_CustomGunsFiringPattern": UnitPropertyDescription(
             identifier="F4U_CustomGunsFiringPattern",
             control="checkbox",
@@ -18855,7 +18937,7 @@ class F4U_1D_CW(PlaneType):
             identifier="F4U_CW_number_1",
             control="comboList",
             label="1st number",
-            default=5,
+            default=7,
             values={
                 0: "0",
                 1: "1",
@@ -18873,7 +18955,7 @@ class F4U_1D_CW(PlaneType):
             identifier="F4U_CW_number_2",
             control="comboList",
             label="2nd number",
-            default=2,
+            default=8,
             values={
                 0: "0",
                 1: "1",
@@ -18891,7 +18973,7 @@ class F4U_1D_CW(PlaneType):
             identifier="F4U_CW_number_3",
             control="comboList",
             label="3rd number",
-            default=2,
+            default=7,
             values={
                 0: "0",
                 1: "1",
