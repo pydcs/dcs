@@ -808,29 +808,29 @@ class AirDefence:
         id = "Type_3_80mm_AA"
         name = "AAA 80mm Type 3 Flak"
         detection_range = 10000
-        threat_range = 3200
-        air_weapon_dist = 3200
+        threat_range = 6480
+        air_weapon_dist = 6480
 
     class Type_88_75mm_AA(unittype.VehicleType):
         id = "Type_88_75mm_AA"
         name = "AAA 75mm Type 88 Flak"
         detection_range = 10000
-        threat_range = 3500
-        air_weapon_dist = 3500
+        threat_range = 7800
+        air_weapon_dist = 7800
 
     class Type_96_25mm_AA(unittype.VehicleType):
         id = "Type_96_25mm_AA"
         name = "AAA 25mm x 2 Type 96"
         detection_range = 10000
-        threat_range = 3500
-        air_weapon_dist = 3500
+        threat_range = 3600
+        air_weapon_dist = 3600
 
     class Type_94_25mm_AA_Truck(unittype.VehicleType):
         id = "Type_94_25mm_AA_Truck"
         name = "AAA 25mm x 2 Type 94 Truck"
         detection_range = 10000
-        threat_range = 3500
-        air_weapon_dist = 3500
+        threat_range = 3600
+        air_weapon_dist = 3600
 
     class KS_19(unittype.VehicleType):
         id = "KS-19"
